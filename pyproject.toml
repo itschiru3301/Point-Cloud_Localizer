@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "pointcloud-localizer"
+version = "1.0.0"
+description = "Robotics perception: ICP-based point cloud registration tool"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "open3d>=0.17",
+    "pandas>=2.0",
+]
+
+[project.scripts]
+pointcloud-localizer = "pointcloud_localizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pointcloud_localizer*"]
